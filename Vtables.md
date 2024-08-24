@@ -35,7 +35,8 @@ Consider the following snippet from a fictional consumer DLL:
 ```cpp
 __int64 CSomeOtherObject::Operation(__int64 a1, __int64 a2, int a3, char a4, float a5) {
     return (*a2 + 24))(a2, a3, a4, a5);
-}```
+}
+```
 On 64-bit, the first two parameters are more likely than not `void*` pointers. But we don't know what they're pointing to. If they're pointing to some random object, then it's fine and doesn't need to change. If it's pointing to a IExample, it needs to be changed. We could use the x-refs of g_pExampleObject to determine what type a2 is, which might work if the only xref to CSomeOtherObject::Operation is `CSomeOtherObject::Operation(a1, g_pExampleObject, 4, 'a', 0.1f);`. But more likely than not, CSomeOtherObject::Operation's only x-ref is the virtual function table of CSomeOtherObject itself, in which case we cannot determine anything without looking at the uses of CSomeOtherObject in context, which only works if we already know to suspect CSomeOtherObject::Operation of containing a pointer to a IExample. Since we most likely won't, our only choice is to look through the entirety of the consumer DLL for everything that might possibly contain a IExample pointer, which is not viable.
 
 # Option 2: Dummy Objects
