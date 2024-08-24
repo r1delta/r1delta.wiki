@@ -30,7 +30,7 @@ So, how can we fix this?
 
 # Option 1: Manual Patching
 If the interface is simple enough and rarely used, it may just be easy enough to statically bytepatch all the function offsets in the consumer DLL to match what the producer DLL actually provides.
-For instance, whenever we see a call to (*(g_pExampleInterface->m_vtable + 16))()` in the consumer DLL, where 16 was the offset of Func4 when consumer.dll was compiled, we would simply change the 16 to a 24. This can be greatly simplified by checking all of the x-refs (cross references) of g_pExampleObject. However, if the object is not a global, or if the object is passed into a function, figuring out if a given function call is to the Whatever object and therefore if it needs to be changed or not can be exceedingly difficult.
+For instance, whenever we see a call to `(*(g_pExampleInterface->m_vtable + 16))()` in the consumer DLL, where 16 was the offset of Func4 when consumer.dll was compiled, we would simply change the 16 to a 24. This can be greatly simplified by checking all of the x-refs (cross references) of g_pExampleObject. However, if the object is not a global, or if the object is passed into a function, figuring out if a given function call is to the Whatever object and therefore if it needs to be changed or not can be exceedingly difficult.
 Consider the following snippet from a fictional consumer DLL:
 ```cpp
 __int64 CSomeOtherObject::Operation(__int64 a1, __int64 a2, int a3, char a4, float a5) {
