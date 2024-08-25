@@ -87,7 +87,7 @@ As you can see from the example above, a dummy object refers to an object that o
 
 # Option 3: Callgates
 The method above, while preferred, does not work in either of these two cases:
-- When the object is not an interface (it has any member other than the thisptr), as the consumer DLL will try to interact with fields on the object that do not exist on the dummy object and fail miserably, leading to memory corruption and undesired behavior
+- When the object is not an interface (it has any **public** member other than the thisptr), as the consumer DLL will try to interact with fields on the object that do not exist on the dummy object and fail miserably, leading to memory corruption and undesired behavior
 - The object needs to be passed around to another DLL that expects the original layout (either to the producer DLL, or to another DLL entirely), as that DLL's perception of the virtual function table will now be mismatched from the original that it expects
 
 In these situations, we use callgates instead. Callgates are a little more complex; their implementation for the example would look like the below for the netchannel on dedicated (I have no time to write a better example before they find me, sorry):
