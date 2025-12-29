@@ -35,6 +35,7 @@
 * R1Delta specific (had to be done due to nature of turning an online-only game to a community serviceable game)
     - Added Auto-balancing
     - Added Server Browser
+    - Added dedicated server support
     - Added Addons
     - Stats are stored locally
     - Ability to unlock all weapons (when in the lobby menu, click "PROGRESSION: ENABLED" at the footer bar)
