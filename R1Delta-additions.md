@@ -32,6 +32,8 @@
     - Can edit loadout while in game (feature copied from BME)
     - [Hold to Rodeo](<https://github.com/r1delta/CORE/pull/30>)
     - [Ability to rotate turrets in FD](<https://github.com/r1delta/CORE/pull/45>)
+    - Ability to disable ADS sway (`delta_enable_ads_sway 0` in console, __replace 0 with 1 to re-enable__)
+    - Damage numbers were added (`delta_damage_numbers 1` in console to enable) 
 * R1Delta specific (had to be done due to nature of turning an online-only game to a community serviceable game)
     - Added Auto-balancing
     - Added Server Browser
