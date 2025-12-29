@@ -1,7 +1,7 @@
 * restored weapons
     - [WYS-0404 Titan Shotgun](<https://github.com/r1delta/CORE/pull/37>)
     - [Valkyrie Sniper and Twin-B Shotgun from Titanfall Online](<https://github.com/r1delta/CORE/pull/52>)
-* restored gamemodes
+* restored/new gamemodes
     - Scavenger
     - Capture The Flag Pro
     - Capture The Titan
@@ -9,7 +9,6 @@
     - Titan Brawl Auto
     - Titan Marked For Death
     - Titan Marked For Death Pro
-    - *probably few more*
 * restored maps
     - mp_box development map
     - Nest from Titanfall Online
